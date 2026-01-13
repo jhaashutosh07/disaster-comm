@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+    <!-- Primary Meta Tags -->
+    <title>DisasterComm - Emergency Communication</title>
+    <meta name="title" content="DisasterComm - Emergency Communication" />
+    <meta name="description" content="Offline-first emergency communication app with SMS fallback for disaster-hit areas" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#dc2626" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DisasterComm" />
+    <meta name="application-name" content="DisasterComm" />
+    <meta name="msapplication-TileColor" content="#dc2626" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/icon.svg" color="#dc2626" />
+
+    <!-- iOS Splash Screens -->
+    <!-- iPhone X / XS / 11 Pro (1125x2436) -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1125x2436.png" />
+    <!-- iPhone XR / 11 (828x1792) -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="/splash-828x1792.png" />
+    <!-- iPhone XS Max / 11 Pro Max (1242x2688) -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1242x2688.png" />
+    <!-- iPhone 8 / 7 / 6s / 6 (750x1334) -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/splash-750x1334.png" />
+    <!-- iPhone 8+ / 7+ / 6s+ / 6+ (1242x2208) -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)" href="/splash-1242x2208.png" />
+    <!-- iPad Pro 12.9" (2048x2732) -->
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="/splash-2048x2732.png" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DisasterComm - Emergency Communication" />
+    <meta property="og:description" content="Offline-first emergency communication app with SMS fallback for disaster-hit areas" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Preconnect to API -->
+    <link rel="preconnect" href="http://localhost:8000" />
+
+    <!-- Critical CSS for splash screen -->
+    <style>
+      :root {
+        --color-danger: #dc2626;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: white;
+      }
+
+      #root {
+        min-height: 100%;
+      }
+
+      /* Initial loading state */
+      .app-loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        z-index: 9999;
+        transition: opacity 0.3s ease;
+      }
+
+      .app-loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .app-loading-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 24px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .app-loading-text {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .app-loading-subtitle {
+        font-size: 14px;
+        color: rgba(255,255,255,0.6);
+        margin-bottom: 32px;
+      }
+
+      .app-loading-spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid rgba(255,255,255,0.2);
+        border-top-color: var(--color-danger);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      /* Safe area padding for notched devices */
+      @supports (padding: max(0px)) {
+        body {
+          padding-left: max(0px, env(safe-area-inset-left));
+          padding-right: max(0px, env(safe-area-inset-right));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen (shown before React mounts) -->
+    <div class="app-loading" id="app-loading">
+      <svg class="app-loading-logo" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#dc2626"/>
+            <stop offset="100%" style="stop-color:#991b1b"/>
+          </linearGradient>
+        </defs>
+        <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+        <path d="M256 80c-44 0-88 20-120 52-32 32-48 72-48 116 0 88 80 168 168 184 88-16 168-96 168-184 0-44-16-84-48-116-32-32-76-52-120-52z" fill="none" stroke="white" stroke-width="24" stroke-linejoin="round"/>
+        <text x="256" y="290" font-family="Arial, sans-serif" font-size="100" font-weight="bold" fill="white" text-anchor="middle">SOS</text>
+      </svg>
+      <div class="app-loading-text">DisasterComm</div>
+      <div class="app-loading-subtitle">Emergency Communication</div>
+      <div class="app-loading-spinner"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Hide loading screen when app is ready -->
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var loader = document.getElementById('app-loading');
+          if (loader) {
+            loader.classList.add('hidden');
+            setTimeout(function() {
+              loader.remove();
+            }, 300);
+          }
+        }, 500);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#dc2626"/>
+      <stop offset="100%" style="stop-color:#991b1b"/>
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+  <!-- Shield icon -->
+  <path d="M256 80c-44 0-88 20-120 52-32 32-48 72-48 116 0 88 80 168 168 184 88-16 168-96 168-184 0-44-16-84-48-116-32-32-76-52-120-52z" fill="none" stroke="white" stroke-width="24" stroke-linejoin="round"/>
+  <!-- SOS text -->
+  <text x="256" y="290" font-family="Arial, sans-serif" font-size="100" font-weight="bold" fill="white" text-anchor="middle">SOS</text>
+  <!-- Signal waves -->
+  <path d="M180 360 Q190 340 200 360" fill="none" stroke="white" stroke-width="12" stroke-linecap="round"/>
+  <path d="M156 380 Q180 340 204 380" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+  <path d="M308 360 Q318 340 328 360" fill="none" stroke="white" stroke-width="12" stroke-linecap="round"/>
+  <path d="M308 380 Q332 340 356 380" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+</svg>
